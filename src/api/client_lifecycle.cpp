@@ -41,23 +41,22 @@ status_code_t destroy_client_endpoint(client_endpoint_t* client) {
 
 status_code_t start_client_endpoint(client_endpoint_t* client, const char* cfg_file, bool is_from_path) {
     if (client == nullptr) {
-        client->logger->log(LogLevel::ERROR, "client_lifecycle", "Client endpoint does not exist");
         return STATUS_CODE_ERROR;
     }
 
-    client->logger->log(LogLevel::INFO, "client_lifecycle", "Starting client endpoint");
+    client->logger->log(LogLevel::DEBUG, "client_lifecycle", "Starting client endpoint");
     
     status_code_t status = client->configManager->loadConfig(cfg_file, is_from_path);
 
     if (status == STATUS_CODE_OK) {
-        client->logger->log(LogLevel::INFO, "client_lifecycle", "Loaded configuration file");
+        client->logger->log(LogLevel::DEBUG, "client_lifecycle", "Configuration file loaded");
         status = client->sipClient->start(cfg_file);
     }
     
     if (status == STATUS_CODE_OK) {
-        client->logger->log(LogLevel::INFO, "client_lifecycle", "Started SIP client");
+        client->logger->log(LogLevel::INFO, "client_lifecycle", "Starting SIP client");
     } else {
-        client->logger->log(LogLevel::INFO, "client_lifecycle", "Not started SIP client");
+        client->logger->log(LogLevel::ERROR, "client_lifecycle", "Failed to start SIP client");
     }
 
     return status;    
@@ -65,7 +64,16 @@ status_code_t start_client_endpoint(client_endpoint_t* client, const char* cfg_f
 
 status_code_t stop_client_endpoint(client_endpoint_t* client) {
     if (client == nullptr) {
-        client->logger->log(LogLevel::ERROR, "client_lifecycle", "Client endpoint does not exist");
         return STATUS_CODE_ERROR;
     }
+
+    status_code_t status = client->sipClient->stop();
+
+    if (status == STATUS_CODE_OK) {
+        client->logger->log(LogLevel::DEBUG, "client_lifecycle", "Stoping client endpoint");
+    } else {
+        client->logger->log(LogLevel::ERROR, "client_lifecycle", "Failed stoping client endpoint");
+    }
+
+    return status;
 }
