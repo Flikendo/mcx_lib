@@ -46,11 +46,18 @@ status_code_t start_client_endpoint(client_endpoint_t* client, const char* cfg_f
 
     client->logger->log(LogLevel::DEBUG, "client_lifecycle", "Starting client endpoint");
     
-    status_code_t status = client->configManager->loadConfig(cfg_file, is_from_path);
+    status_code_t status = STATUS_CODE_ERR_NULL;
+
+    if (client->configManager != nullptr) {
+        client->logger->log(LogLevel::INFO, "client_lifecycle", "INI configuration has already been loaded");
+        status = STATUS_CODE_OK;
+    } else {
+        client->logger->log(LogLevel::ERROR, "client_lifecycle", "INI configuration has not been loaded yet");
+    }
 
     if (status == STATUS_CODE_OK) {
         client->logger->log(LogLevel::DEBUG, "client_lifecycle", "Configuration file loaded");
-        status = client->sipClient->start(cfg_file);
+        status = client->sipClient->start(client->configManager);
     }
     
     if (status == STATUS_CODE_OK) {
