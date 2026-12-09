@@ -2,6 +2,7 @@
 
 #include <fstream>
 #include <string>
+#include <mutex>
 
 // Enum to represent log levels
 enum LogLevel { 
@@ -69,4 +70,6 @@ class Logger {
          * The file stream for the log file.
          */
         std::ofstream logFile;
+
+        std::mutex mutex;
 };

@@ -27,6 +27,8 @@ LogLevel Logger::parseLogLevel(const std::string& name) {
 }
 
 void Logger::log(LogLevel level, const std::string& clazz, const std::string& message) {
+    std::lock_guard<std::mutex> lock(mutex);
+    
     if (level < getMinimumLogLevel()) {
         return;
     }
