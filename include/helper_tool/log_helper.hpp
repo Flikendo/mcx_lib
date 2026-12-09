@@ -71,5 +71,8 @@ class Logger {
          */
         std::ofstream logFile;
 
+        /**
+         * Mutex for thread-safe logging.
+         */
         std::mutex mutex;
 };
