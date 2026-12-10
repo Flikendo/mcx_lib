@@ -33,9 +33,9 @@ status_code_t ConfigManager::loadConfig(const std::string& config, bool isFromPa
         return STATUS_CODE_ERR_CONFIG;
     }
 
-    idmsConfig.loadFromIniData(iniData, IDENTITY_SECTION_NAME);
-    sipConfig.loadFromIniData(iniData, IDENTITY_SECTION_NAME);
-    mcxConfig.loadFromIniData(iniData, IDENTITY_SECTION_NAME);
+    idmsConfig.loadFromIniData(iniData, SECTION_NAME_IDENTITY);
+    sipConfig.loadFromIniData(iniData, SECTION_NAME_IDENTITY);
+    mcxConfig.loadFromIniData(iniData, SECTION_NAME_IDENTITY);
 
     return STATUS_CODE_OK;
 }

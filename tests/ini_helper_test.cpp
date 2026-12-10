@@ -23,7 +23,7 @@ namespace {
 int main() {
     try {
         const DefHelper::ConfigMap data = {
-            {IDENTITY_SECTION_NAME, {
+            {SECTION_NAME_IDENTITY, {
                 {"numericValue", "42"},
                 {"invalidNumericValue", "42tail"},
                 {"emptyValue", ""}
@@ -38,16 +38,16 @@ int main() {
                 parsed.at("LOG").at("log_minimum_config") == "INFO",
                 "INI parser should accept semicolon, comma, and newline separators");
 
-        require(IniHelper::getValue<int>(data, IDENTITY_SECTION_NAME, "numericValue") == 42,
+        require(IniHelper::getValue<int>(data, SECTION_NAME_IDENTITY, "numericValue") == 42,
                 "Typed INI conversion failed");
-        require(IniHelper::getStringValue(data, IDENTITY_SECTION_NAME, "emptyValue").empty(),
+        require(IniHelper::getStringValue(data, SECTION_NAME_IDENTITY, "emptyValue").empty(),
                 "Empty INI value should remain empty");
-        require(IniHelper::getStringValue(data, IDENTITY_SECTION_NAME, "missingValue").empty(),
+        require(IniHelper::getStringValue(data, SECTION_NAME_IDENTITY, "missingValue").empty(),
                 "Missing string lookup should return an empty string");
 
         bool missingValueThrew = false;
         try {
-            IniHelper::getValue<int>(data, IDENTITY_SECTION_NAME, "missingValue");
+            IniHelper::getValue<int>(data, SECTION_NAME_IDENTITY, "missingValue");
         } catch (const std::out_of_range&) {
             missingValueThrew = true;
         }
@@ -55,7 +55,7 @@ int main() {
 
         bool invalidNumberThrew = false;
         try {
-            IniHelper::getValue<int>(data, IDENTITY_SECTION_NAME, "invalidNumericValue");
+            IniHelper::getValue<int>(data, SECTION_NAME_IDENTITY, "invalidNumericValue");
         } catch (const std::invalid_argument&) {
             invalidNumberThrew = true;
         }
@@ -64,7 +64,7 @@ int main() {
         idms::Config config;
         bool missingSectionThrew = false;
         try {
-            config.loadFromIniData({{"OTHER", {}}}, IDENTITY_SECTION_NAME);
+            config.loadFromIniData({{"OTHER", {}}}, SECTION_NAME_IDENTITY);
         } catch (const std::runtime_error&) {
             missingSectionThrew = true;
         }

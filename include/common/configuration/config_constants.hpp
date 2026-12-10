@@ -8,12 +8,12 @@ constexpr const char* INI_FILE_PATH = "config.ini";
 /**
  * INI Section Names
  */ 
-constexpr const char* NETWORK_SECTION_NAME = "NETWORK";
-constexpr const char* SECURITY_SECTION_NAME = "SECURITY";
-constexpr const char* IDENTITY_SECTION_NAME = "IDENTITY";
-constexpr const char* AUDIO_SECTION_NAME = "AUDIO";
-constexpr const char* LOG_SECTION_NAME = "LOG"; 
-constexpr const char* MANAGEMENT_SECTION_NAME = "MANAGEMENT";
+constexpr const char* SECTION_NAME_LOG = "LOG";
+constexpr const char* SECTION_NAME_IDENTITY = "IDENTITY";
+constexpr const char* SECTION_NAME_NETWORK = "NETWORK";
+constexpr const char* SECTION_NAME_SECURITY = "SECURITY";
+constexpr const char* SECTION_NAME_AUDIO = "AUDIO";
+constexpr const char* SECTION_NAME_MANAGEMENT = "MANAGEMENT";
 
 /**
  * IDMS Key Names
@@ -49,7 +49,7 @@ constexpr const char* MCPTT_SCOPE_KEY                   = "mcptt_scope";
 /**
  * LOG Key Names
  */
-constexpr const char* MINIMUM_CONFIG_LOG                = "log_minimum_config";
+constexpr const char* LOG_MINIMUM_CONFIG                = "log_minimum_config";
 constexpr const char* LOG_MINIMUM_MCPTT                 = "log_minimum_mcptt";
 constexpr const char* LOG_MINIMUM_MCDATA                = "log_minimum_mcdata";
 constexpr const char* LOG_MINIMUM_MCVIDEO               = "log_minimum_mcvideo";
