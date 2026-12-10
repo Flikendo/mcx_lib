@@ -1,13 +1,7 @@
 #include "api/client_lifecycle.h"
 #include "client_internal.hpp"
 
-#include <pjsip.h>
 #include <memory>
-
-/**
- * The PJSIP endpoint used for managing SIP sessions and communication.
- */
-static pjsip_endpoint* globalSipEndpoint;
 
 client_endpoint_t* create_client_endpoint(void) {
     try {
@@ -39,7 +33,7 @@ status_code_t destroy_client_endpoint(client_endpoint_t* client) {
     }
 }
 
-status_code_t start_client_endpoint(client_endpoint_t* client, const char* cfg_file, bool is_from_path) {
+status_code_t start_client_endpoint(client_endpoint_t* client, bool is_from_path) {
     if (client == nullptr) {
         return STATUS_CODE_ERROR;
     }
