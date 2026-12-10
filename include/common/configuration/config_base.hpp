@@ -2,7 +2,6 @@
 
 #include "helper_tool/def_helper.hpp"
 #include "helper_tool/log_helper.hpp"
-#include "api/data/types.h"
 
 #include <string>
 
@@ -40,10 +39,4 @@ class ConfigBase {
          * @return A string containing the configuration settings in a human-readable format.
          */
         virtual std::string toString() const = 0;
-
-        /**
-         * Logger instance for logging messages related to configuration processing.
-         * This can be used to log errors, warnings, or informational messages during configuration loading and processing.
-         */
-        Logger logger;
 };

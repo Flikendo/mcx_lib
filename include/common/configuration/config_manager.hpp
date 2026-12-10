@@ -47,9 +47,10 @@ class ConfigManager {
          * Loads the IDMS, SIP, and MCX configurations from an INI file.
          * @param config configuration sections.
          * @param isFromPath true if config has to be set from path file, false when it has to be set from a string.
+         * @param logger logger instance for logging.
          * @return status_code_t STATUS_CODE_OK when if it goes right, otherwise STATUS_CODE_ERROR.
          */
-        status_code_t loadConfig(const std::string& config, bool isFromPath);
+        status_code_t loadConfig(const std::string& config, bool isFromPath, Logger* logger);
 
     private:
         /**
@@ -66,10 +67,4 @@ class ConfigManager {
          * Configuration instance for MCX
          */
         mcx::Config mcxConfig;
-
-        /**
-         * Logger instance for logging configuration-related messages.
-         * This can be used to log errors, warnings, or informational messages related to configuration processing
-         */
-        Logger logger;
 };

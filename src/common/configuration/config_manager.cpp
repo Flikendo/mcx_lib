@@ -17,7 +17,7 @@ const mcx::Config& ConfigManager::getMcxConfig() const {
     return mcxConfig;
 }
 
-status_code_t ConfigManager::loadConfig(const std::string& config, bool isFromPath) {
+status_code_t ConfigManager::loadConfig(const std::string& config, bool isFromPath, Logger* logger) {
     DefHelper::ConfigMap iniData;
 
     if (isFromPath) {
