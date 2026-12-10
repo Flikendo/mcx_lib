@@ -55,7 +55,7 @@ namespace {
                      << "mcptt_expireTimestamp=123456789\n"
                      << "mcptt_scope=test-scope\n"
                      << "[LOG]\n"
-                     << "minimum_config_log=INFO\n";
+                     << "log_minimum_config=INFO\n";
 
                 if (!file) {
                     throw std::runtime_error("Could not write temporary INI file");

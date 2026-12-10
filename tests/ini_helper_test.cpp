@@ -31,11 +31,11 @@ int main() {
         };
 
         const DefHelper::ConfigMap parsed = IniHelper::fromBuffer(
-            "[IDENTITY]; first=one, second=two\nthird=three\r\n[LOG],minimum_config_log=INFO");
+            "[IDENTITY]; first=one, second=two\nthird=three\r\n[LOG],log_minimum_config=INFO");
         require(parsed.at("IDENTITY").at("first") == "one" &&
                 parsed.at("IDENTITY").at("second") == "two" &&
                 parsed.at("IDENTITY").at("third") == "three" &&
-                parsed.at("LOG").at("minimum_config_log") == "INFO",
+                parsed.at("LOG").at("log_minimum_config") == "INFO",
                 "INI parser should accept semicolon, comma, and newline separators");
 
         require(IniHelper::getValue<int>(data, IDENTITY_SECTION_NAME, "numericValue") == 42,

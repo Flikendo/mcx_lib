@@ -23,7 +23,7 @@ void ConfigBase::loadFromIniData(const DefHelper::ConfigMap& iniData, const std:
 }
 
 void ConfigBase::configureMinimumLogLevel(const DefHelper::ConfigMap& iniData) {
-    std::string minimumConfigLog = IniHelper::getStringValue(iniData, LOG_SECTION_NAME, MINIMUN_CONFIG_LOG);
+    std::string minimumConfigLog = IniHelper::getStringValue(iniData, LOG_SECTION_NAME, MINIMUM_CONFIG_LOG);
     LogLevel logLevel = logger.parseLogLevel(minimumConfigLog);
     logger.setMinimumLogLevel(logLevel);
 }
