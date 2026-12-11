@@ -1,6 +1,8 @@
 #include "helper_tool/log_helper.hpp"
 
+#include <chrono>
 #include <ctime>
+#include <iomanip>
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
@@ -34,25 +36,28 @@ void Logger::log(LogLevel level, const std::string& clazz, const std::string& me
     }
 
     // Get current timestamp
-    std::time_t now = std::time(nullptr);
-    std::tm* timeinfo = std::localtime(&now);
-    char timestamp[20];
-    std::strftime(timestamp, sizeof(timestamp), "%Y-%m-%d %H:%M:%S", timeinfo);
+    const auto now = std::chrono::system_clock::now();
+    const auto seconds = std::chrono::floor<std::chrono::seconds>(now);
+    const auto millis = std::chrono::duration_cast<std::chrono::milliseconds>(now - seconds).count();
+    const std::time_t time = std::chrono::system_clock::to_time_t(seconds);
+    std::tm timeinfo{};
+    localtime_r(&time, &timeinfo); // POSIX, including Linux/WSL
 
     // Create log entry
     std::ostringstream logEntry;
+    logEntry << std::put_time(&timeinfo, "%Y-%m-%d %H:%M:%S") << '.' << std::setfill('0') << std::setw(3) << millis << ' ' << levelToString(level) << ' ';
     if (level == LogLevel::DEBUG) {
-        logEntry << timestamp << " [" << levelToString(level) << "] " << clazz << " - " << message << std::endl;
-    } else {
-        logEntry << timestamp << " [" << levelToString(level) << "] " << message << std::endl;
+        logEntry << clazz << " - ";
     }
+    logEntry << message << '\n';
+    const std::string entry = logEntry.str();
 
     // Output to console
-    std::cout << logEntry.str();
+    std::cout << entry;
 
     // Output to log file
     if (logFile.is_open()) {
-        logFile << logEntry.str();
+        logFile << entry;
         logFile.flush(); // Ensure immediate write to file
     }
 }
