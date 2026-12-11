@@ -5,8 +5,6 @@
 #include "helper_tool/log_helper.hpp"
 #include "sip/client_impl.hpp"
 
-#include <memory>
-
 /**
  * Represents the client endpoint structure used for managing the lifecycle of a SIP client.
  * It encapsulates the necessary components for configuration management, SIP communication, and logging.
@@ -20,7 +18,7 @@ struct client_endpoint {
     /**
      * The SIP client implementation instance responsible for handling SIP communication.
      */
-    std::unique_ptr<sip::ClientImpl> sipClient;
+    sip::ClientImpl* sipClient;
 
     /**
      * Logger instance for logging configuration-related messages.

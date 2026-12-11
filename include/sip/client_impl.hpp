@@ -1,9 +1,8 @@
 #pragma once
 
-#include "helper_tool/log_helper.hpp"
-
-#include <pjsip.h>
-#include <pjlib.h>
+#include "api/data/types.h"
+#include "sip/pool.hpp"
+#include "common/configuration/config_manager.hpp"
 
 /**
  * @file client_impl.hpp
@@ -16,7 +15,7 @@
  */
 namespace sip {
     class ClientImpl {
-        public:
+        private:
             /**
              * Constructs a new ClientImpl object.
              * Does not initialize PJSIP; call start() explicitly.
@@ -26,37 +25,52 @@ namespace sip {
             /**
              * Destroys the ClientImpl object.
              * Cleans up resources and shuts down the PJSIP library.
-             */
+             */ 
             ~ClientImpl();
 
             /**
-             * Starts the SIP client, establishing connections and preparing for communication.
-             * @return PJ_SUCCESS on success, otherwise an error status.
+             * Deletes the copy constructor and copy assignment operator to prevent copying of the ClientImpl instance.
+             * This ensures that only one instance of the ClientImpl class exists at any given time.
              */
-            pj_status_t start();
+            ClientImpl(const ClientImpl&) = delete;
+
+            /**
+             * Deletes the move constructor and move assignment operator to prevent moving of the ClientImpl instance.
+             * This ensures that only one instance of the ClientImpl class exists at any given time.
+             */
+            ClientImpl& operator=(const ClientImpl&) = delete;
+            
+        public:
+            /**
+             * Retrieves the singleton instance of the ClientImpl class.
+             * If the instance does not exist, it will be created.
+             * @return Pointer to the singleton ClientImpl instance.
+             */
+            static ClientImpl* getInstance();
+
+            /**
+             * Starts the SIP client, establishing connections and preparing for communication.
+             * @param configManager Configuration manager instance
+             * @return STATUS_CODE_OK on success, otherwise an error status.
+             */
+            status_code_t start(ConfigManager* configManager);
 
             /**
              * Stops the SIP client, closing connections and cleaning up resources.
-             * @return PJ_SUCCESS on success, otherwise an error status.
+             * @return STATUS_CODE_OK on success, otherwise an error status.
              */
-            pj_status_t stop();
+            status_code_t stop();
+
 
         private:
+            /**
+             * Pointer to the PJSIP caching pool factory and memory pool.
+             */
+            mcx_pool_t* pool = nullptr;
 
             /**
-             * Indicates whether the PJSIP library has been initialized.
+             * The PJSIP endpoint used for managing SIP sessions and communication.
              */
-            bool pjInitialized = false;
-
-            /**
-             * Indicates whether the PJSIP caching pool has been initialized.
-             */
-            bool poolInitialized = false;
-
-            /**
-             * Logger instance for logging configuration-related messages.
-             * This can be used to log errors, warnings, or informational messages related to configuration processing
-             */
-            Logger logger;
+            pjsip_endpoint* endpoint = nullptr;
     };
 }

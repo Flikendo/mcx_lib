@@ -1,14 +1,13 @@
 #include "api/client_lifecycle.h"
 #include "client_internal.hpp"
 
-#include <memory>
 
 client_endpoint_t* create_client_endpoint(void) {
     try {
         client_endpoint_t* client = new client_endpoint_t();
         client->logger = new Logger();
         client->configManager = new ConfigManager(*client->logger);
-        client->sipClient = std::make_unique<sip::ClientImpl>();
+        client->sipClient = sip::ClientImpl::getInstance();
         
         client->logger->log(LogLevel::DEBUG, "client_lifecycle", "Created client endpoint");
         

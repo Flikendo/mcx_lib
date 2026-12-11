@@ -39,6 +39,6 @@ namespace sip {
     }
 
     status_code_t ClientImpl::stop() {
-
+        return STATUS_CODE_OK;
     }
 }
