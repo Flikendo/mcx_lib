@@ -17,6 +17,11 @@ namespace sip {
     class Config : public ConfigBase {
         public:
             /**
+             * Constructor
+             */
+            Config(Logger& logger) : ConfigBase(logger) {}
+
+            /**
              * Sets the IMPI (IP Multimedia Private Identity) username.
              * @param username The IMPI username as a string.
              */

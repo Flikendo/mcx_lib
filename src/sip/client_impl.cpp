@@ -1,4 +1,6 @@
 #include "sip/client_impl.hpp"
+#include "sip/pool.hpp"
+#include "sip/endpoint.hpp"
 
 namespace sip {
     ClientImpl::ClientImpl() = default;
@@ -7,46 +9,36 @@ namespace sip {
         stop();
     }
 
-    pj_status_t ClientImpl::start() {
-        if (endpoint != nullptr) {
-            return PJ_SUCCESS;
-        }
-
-        pj_status_t status = pj_init();
-
-        if (status != PJ_SUCCESS) {
-            return status;
-        }
-        pjInitialized = true;
-
-        pj_caching_pool_init(&cp, &pj_pool_factory_default_policy, 0);
-        poolInitialized = true;
-
-        status = pjsip_endpt_create(&cp.factory, "", &endpoint);
-        if (status != PJ_SUCCESS) {
-            stop();
-            return status;
-        }
-
-        return PJ_SUCCESS;
+    ClientImpl* ClientImpl::getInstance() {
+        static ClientImpl instance;
+        return &instance;
     }
 
-    pj_status_t ClientImpl::stop() {
-        if (endpoint != nullptr) {
-            pjsip_endpt_destroy(endpoint);
-            endpoint = nullptr;
+    status_code_t ClientImpl::start(ConfigManager* configManager) {
+        pj_status_t status = Pool::create_mcx_pool(&pool);
+
+        if (status == PJ_SUCCESS) {
+            // TODO: Load configuration file
+            configManager->getIdmsConfig();
+            configManager->getSipConfig();
+            configManager->getMcxConfig();
+            
+        }
+            
+        status = Endpoint::create_mcx_endpoint(pool, endpoint);
+
+        if (status == PJ_SUCCESS) {
+            PJ_LOG(3, ("client_impl", "Client impl could not have been started")); 
         }
 
-        if (poolInitialized) {
-            pj_caching_pool_destroy(&cp);
-            poolInitialized = false;
-        }
+        status = Pool::destroy_mcx_pool();
+        pool = nullptr;
 
-        if (pjInitialized) {
-            pjInitialized = false;
-            pj_shutdown();
-        }
+        PJ_LOG(1, ("client_impl", "Client impl could not have been started")); 
+        return STATUS_CODE_ERROR;
+    }
 
-        return PJ_SUCCESS;
+    status_code_t ClientImpl::stop() {
+
     }
 }

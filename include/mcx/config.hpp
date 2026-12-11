@@ -18,6 +18,11 @@ namespace mcx {
     class Config : public ConfigBase {
         public:
             /**
+             * Constructor
+             */
+            Config(Logger& logger) : ConfigBase(logger) {}
+
+            /**
              * Sets the MCX IP server address.
              * @param address The MCX IP server address as a string.
              */

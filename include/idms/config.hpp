@@ -16,6 +16,11 @@ namespace idms {
     class Config : public ConfigBase {
         public:
             /**
+             * Constructor
+             */
+            Config(Logger& logger) : ConfigBase(logger) {}
+
+            /**
              * Sets the outbound proxy address for the MCX server.
              * @param outboundProxyAddress The outbound proxy address as a string.
              */
@@ -165,5 +170,6 @@ namespace idms {
              * The IDMS redirect URI is the URL to which the IDMS server will redirect the user after they have authenticated and authorized the client. The client must register this URI with the IDMS server to ensure that it can receive authorization codes and access tokens securely.
              */
             std::string idmsRedirectUri;
+
     };
 }

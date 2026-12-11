@@ -19,7 +19,7 @@ class ConfigBase {
         void loadFromIniData(const DefHelper::ConfigMap& iniData, const std::string& sectionName);
 
     protected:
-        ConfigBase() = default;
+        ConfigBase(Logger& logger) : logger(logger) {};
 
         /**
          * Populates the configuration settings from the provided INI data.
@@ -39,4 +39,9 @@ class ConfigBase {
          * @return A string containing the configuration settings in a human-readable format.
          */
         virtual std::string toString() const = 0;
+
+        /**
+         * Logger instance for logging configuration-related messages.
+         */
+        Logger& logger;
 };

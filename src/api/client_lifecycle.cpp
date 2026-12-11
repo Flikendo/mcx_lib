@@ -6,8 +6,8 @@
 client_endpoint_t* create_client_endpoint(void) {
     try {
         client_endpoint_t* client = new client_endpoint_t();
-        client->configManager = new ConfigManager();
         client->logger = new Logger();
+        client->configManager = new ConfigManager(*client->logger);
         client->sipClient = std::make_unique<sip::ClientImpl>();
         
         client->logger->log(LogLevel::DEBUG, "client_lifecycle", "Created client endpoint");
@@ -33,7 +33,7 @@ status_code_t destroy_client_endpoint(client_endpoint_t* client) {
     }
 }
 
-status_code_t start_client_endpoint(client_endpoint_t* client, bool is_from_path) {
+status_code_t start_client_endpoint(client_endpoint_t* client) {
     if (client == nullptr) {
         return STATUS_CODE_ERROR;
     }

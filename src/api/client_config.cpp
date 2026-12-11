@@ -15,7 +15,7 @@ status_code_t loadIniFile(client_endpoint_t* client, const char* iniConfig, bool
 
     try {
         client->logger->log(LogLevel::DEBUG, "client_config", "Loading INI configuration");
-        return client->configManager->loadConfig(iniConfig, isFromPath, client->logger);
+        return client->configManager->loadConfig(iniConfig, isFromPath);
     } catch (const std::exception& error) {
         client->logger->log(LogLevel::ERROR, "client_config", error.what());
         return STATUS_CODE_ERROR;

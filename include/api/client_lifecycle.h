@@ -28,10 +28,9 @@ extern "C" {
     /**
      * Starts the client endpoint.
      * @param client The client endpoint.
-     * @param is_from_path True when configuration is coming from path, otherwise false.
      * @return STATUS_CODE_OK on success, otherwise an error status.
      */
-    MCX_API OUT status_code_t CALLCLIENT start_client_endpoint(IN client_endpoint_t* client, IN bool is_from_path);
+    MCX_API OUT status_code_t CALLCLIENT start_client_endpoint(IN client_endpoint_t* client);
 
     /**
      * Stops the client endpoint.
