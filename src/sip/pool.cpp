@@ -35,9 +35,11 @@ pj_status_t Pool::create_mcx_pool(mcx_pool_t** pool) {
         }
     }
 
-    if (status == PJ_SUCCESS)
+    if (status == PJ_SUCCESS) {
         *pool = &g_pool;
-    
+        PJ_LOG(3, ("pool", "MCX pool has been cretated"));   
+    }
+
     return status;
 }
 
@@ -52,6 +54,7 @@ pj_status_t Pool::destroy_mcx_pool() {
         pj_caching_pool_destroy(&g_pool.pool_factory);
         g_pool.pool_factory_initialized = false;
     }
-
+    
+    PJ_LOG(3, ("pool", "MCX pool has been destroyed")); 
     return PJ_SUCCESS;
 }

@@ -1,7 +1,5 @@
 #pragma once
 
-#include "api/data/types.h"
-
 #include <pjsip.h>
 #include <pjlib.h>
 
