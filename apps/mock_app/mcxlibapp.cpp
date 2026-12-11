@@ -14,7 +14,7 @@ void printUsage() {
 }
 
 int main() {
-    client_handle_t* client = nullptr;
+    client_endpoint_t* client = nullptr;
     char command = '\0';
 
     std::cout << "MCX library client mock\n";
@@ -24,7 +24,7 @@ int main() {
 
         if (!(std::cin >> command)) {
             if (client != nullptr) {
-                deinit(client);
+                destroy_client_endpoint(client);
             }
             return 0;
         }
@@ -36,7 +36,7 @@ int main() {
                     break;
                 }
 
-                client = init();
+                client = create_client_endpoint();
                 if (client == nullptr) {
                     std::cerr << "Client initialization failed\n";
                     break;
@@ -44,14 +44,14 @@ int main() {
 
                 if (loadIniFile(client, INI_FILE_PATH, true) != STATUS_CODE_OK) {
                     std::cerr << "Client configuration failed\n";
-                    deinit(client);
+                    destroy_client_endpoint(client);
                     client = nullptr;
                     break;
                 }
 
-                if (startClient(client) != STATUS_CODE_OK) {
+                if (start_client_endpoint(client) != STATUS_CODE_OK) {
                     std::cerr << "Client start failed\n";
-                    deinit(client);
+                    destroy_client_endpoint(client);
                     client = nullptr;
                     break;
                 }
@@ -60,10 +60,10 @@ int main() {
                 break;
             case 'q':
                 if (client != nullptr) {
-                    if (stopClient(client) != STATUS_CODE_OK) {
+                    if (stop_client_endpoint(client) != STATUS_CODE_OK) {
                         std::cerr << "Client stop failed\n";
                     }
-                    deinit(client);
+                    destroy_client_endpoint(client);
                     client = nullptr;
                 }
                 std::cout << "Application stopped\n";

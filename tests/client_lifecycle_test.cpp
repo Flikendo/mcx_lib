@@ -10,22 +10,22 @@
  */
 int main() {
     try {
-        if (deinit(nullptr) != STATUS_CODE_ERR_NULL ||
-            startClient(nullptr) != STATUS_CODE_ERR_NULL ||
-            stopClient(nullptr) != STATUS_CODE_ERR_NULL) {
+        if (destroy_client_endpoint(nullptr) != STATUS_CODE_ERR_NULL ||
+            start_client_endpoint(nullptr) != STATUS_CODE_ERR_NULL ||
+            stop_client_endpoint(nullptr) != STATUS_CODE_ERR_NULL) {
             throw std::runtime_error("Lifecycle API should reject null handles");
         }
 
-        client_handle_t* client = init();
+        client_endpoint_t* client = create_client_endpoint();
         if (client == nullptr) {
             throw std::runtime_error("Client initialization failed");
         }
 
-        if (startClient(client) != STATUS_CODE_OK ||
-            startClient(client) != STATUS_CODE_OK ||
-            stopClient(client) != STATUS_CODE_OK ||
-            stopClient(client) != STATUS_CODE_OK ||
-            deinit(client) != STATUS_CODE_OK) {
+        if (start_client_endpoint(client) != STATUS_CODE_OK ||
+            start_client_endpoint(client) != STATUS_CODE_OK ||
+            stop_client_endpoint(client) != STATUS_CODE_OK ||
+            stop_client_endpoint(client) != STATUS_CODE_OK ||
+            destroy_client_endpoint(client) != STATUS_CODE_OK) {
             throw std::runtime_error("Client lifecycle operation failed");
         }
 

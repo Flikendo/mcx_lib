@@ -61,7 +61,8 @@ int main() {
         }
         require(invalidNumberThrew, "Typed lookup should reject trailing non-numeric characters");
 
-        idms::Config config;
+        Logger logger;
+        idms::Config config(logger);
         bool missingSectionThrew = false;
         try {
             config.loadFromIniData({{"OTHER", {}}}, SECTION_NAME_IDENTITY);

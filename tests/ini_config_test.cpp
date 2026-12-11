@@ -80,7 +80,8 @@ namespace {
  */ 
 int main() {
     try {
-        ConfigManager configManager;
+        Logger logger;
+        ConfigManager configManager(logger);
         TempIniFile iniFile;
         iniFile.write("1");
 
@@ -104,7 +105,7 @@ int main() {
                 mcxOutput.find("test-client-secret") == std::string::npos,
                 "MCX credentials were exposed in configuration output");
 
-        ConfigManager invalidConfigManager;
+        ConfigManager invalidConfigManager(logger);
         iniFile.write("invalid");
         bool invalidProtocolThrew = false;
         try {
