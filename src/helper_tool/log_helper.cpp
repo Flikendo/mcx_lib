@@ -14,8 +14,9 @@ Logger::Logger(const std::string& filename) {
     }
 }
 
-void Logger::setMinimumLogLevel(LogLevel level) {
-    minimumLogLevelStorage() = level;
+void Logger::setMinimumLevel(LogCategory category, LogLevel level) {
+    std::lock_guard<std::mutex> lock(mutex);
+    minimumLevels.at(static_cast<std::size_t>(category)) = level;
 }
 
 LogLevel Logger::parseLogLevel(const std::string& name) {
@@ -29,9 +30,13 @@ LogLevel Logger::parseLogLevel(const std::string& name) {
 }
 
 void Logger::log(LogLevel level, const std::string& clazz, const std::string& message) {
+    log(LogCategory::Configuration, level, clazz, message);
+}
+
+void Logger::log(LogCategory category, LogLevel level, const std::string& clazz, const std::string& message) {
     std::lock_guard<std::mutex> lock(mutex);
     
-    if (level < getMinimumLogLevel()) {
+    if (level < minimumLevels.at(static_cast<std::size_t>(category))) {
         return;
     }
 
@@ -60,15 +65,6 @@ void Logger::log(LogLevel level, const std::string& clazz, const std::string& me
         logFile << entry;
         logFile.flush(); // Ensure immediate write to file
     }
-}
-
-LogLevel Logger::getMinimumLogLevel() {
-    return minimumLogLevelStorage();
-}
-
-LogLevel& Logger::minimumLogLevelStorage() {
-    static LogLevel level = INFO;
-    return level;
 }
 
 std::string Logger::levelToString(LogLevel level) {

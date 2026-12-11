@@ -1,8 +1,10 @@
 #pragma once
 
+#include <array>
+#include <cstddef>
 #include <fstream>
-#include <string>
 #include <mutex>
+#include <string>
 
 // Enum to represent log levels
 enum LogLevel { 
@@ -11,6 +13,15 @@ enum LogLevel {
     WARNING,
     ERROR,
     CRITICAL
+};
+
+enum class LogCategory {
+    Configuration,
+    Sip,
+    Mcptt,
+    Mcdata,
+    Mcvideo,
+    Count
 };
 
 class Logger {
@@ -28,10 +39,11 @@ class Logger {
         Logger(const std::string& filename);
 
         /**
-         * Sets the minimum log level for the logger.
+         * Sets the minimum log level for a logging category.
+         * @param category The category to configure.
          * @param level The minimum log level to display.
          */
-        void setMinimumLogLevel(LogLevel level);
+        void setMinimumLevel(LogCategory category, LogLevel level);
 
         /**
          * Parses a string representation of a log level and returns the corresponding LogLevel enum value.
@@ -46,19 +58,16 @@ class Logger {
          */
         void log(LogLevel level, const std::string& clazz, const std::string& message);
 
+        /**
+         * Logs a message using the configured threshold for its category.
+         * @param category The category of the log message.
+         * @param level The log level of the message.
+         * @param clazz The class or module name associated with the log message.
+         * @param message The log message to output.
+         */
+        void log(LogCategory category, LogLevel level, const std::string& clazz, const std::string& message);
+
     private:
-        /**
-         * Returns the current minimum log level for the logger.
-         * @return The current minimum log level.
-         */
-        static LogLevel getMinimumLogLevel();
-
-        /**
-         * Returns a reference to the static storage for the minimum log level.
-         * This allows the minimum log level to be shared across all instances of the Logger class.
-         */
-        static LogLevel& minimumLogLevelStorage();
-
         /**
          * Converts a LogLevel enum value to its string representation.
          * @param level The LogLevel enum value to convert.
@@ -70,6 +79,14 @@ class Logger {
          * The file stream for the log file.
          */
         std::ofstream logFile;
+
+        /**
+         * An array storing the minimum log level for each logging category.
+         * The index corresponds to the LogCategory enum values.
+         */
+        std::array<LogLevel, static_cast<std::size_t>(LogCategory::Count)> minimumLevels{
+            INFO, INFO, INFO, INFO, INFO
+        };
 
         /**
          * Mutex for thread-safe logging.

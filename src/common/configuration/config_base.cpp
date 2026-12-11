@@ -23,7 +23,14 @@ void ConfigBase::loadFromIniData(const DefHelper::ConfigMap& iniData, const std:
 }
 
 void ConfigBase::configureMinimumLogLevel(const DefHelper::ConfigMap& iniData) {
-    std::string minimumConfigLog = IniHelper::getStringValue(iniData, SECTION_NAME_LOG, LOG_MINIMUM_CONFIG);
-    LogLevel logLevel = logger.parseLogLevel(minimumConfigLog);
-    logger.setMinimumLogLevel(logLevel);
+    const auto setMinimumLevel = [this, &iniData](LogCategory category, const char* key) {
+        const std::string value = IniHelper::getStringValue(iniData, SECTION_NAME_LOG, key, logger);
+        logger.setMinimumLevel(category, Logger::parseLogLevel(value));
+    };
+
+    setMinimumLevel(LogCategory::Configuration, LOG_MINIMUM_CONFIG);
+    setMinimumLevel(LogCategory::Sip, LOG_MINIMUM_SIP);
+    setMinimumLevel(LogCategory::Mcptt, LOG_MINIMUM_MCPTT);
+    setMinimumLevel(LogCategory::Mcdata, LOG_MINIMUM_MCDATA);
+    setMinimumLevel(LogCategory::Mcvideo, LOG_MINIMUM_MCVIDEO);
 }

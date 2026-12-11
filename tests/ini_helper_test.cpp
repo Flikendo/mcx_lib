@@ -22,6 +22,7 @@ namespace {
  */
 int main() {
     try {
+        Logger logger;
         const DefHelper::ConfigMap data = {
             {SECTION_NAME_IDENTITY, {
                 {"numericValue", "42"},
@@ -38,16 +39,16 @@ int main() {
                 parsed.at("LOG").at("log_minimum_config") == "INFO",
                 "INI parser should accept semicolon, comma, and newline separators");
 
-        require(IniHelper::getValue<int>(data, SECTION_NAME_IDENTITY, "numericValue") == 42,
+        require(IniHelper::getValue<int>(data, SECTION_NAME_IDENTITY, "numericValue", logger) == 42,
                 "Typed INI conversion failed");
-        require(IniHelper::getStringValue(data, SECTION_NAME_IDENTITY, "emptyValue").empty(),
+        require(IniHelper::getStringValue(data, SECTION_NAME_IDENTITY, "emptyValue", logger).empty(),
                 "Empty INI value should remain empty");
-        require(IniHelper::getStringValue(data, SECTION_NAME_IDENTITY, "missingValue").empty(),
+        require(IniHelper::getStringValue(data, SECTION_NAME_IDENTITY, "missingValue", logger).empty(),
                 "Missing string lookup should return an empty string");
 
         bool missingValueThrew = false;
         try {
-            IniHelper::getValue<int>(data, SECTION_NAME_IDENTITY, "missingValue");
+            IniHelper::getValue<int>(data, SECTION_NAME_IDENTITY, "missingValue", logger);
         } catch (const std::out_of_range&) {
             missingValueThrew = true;
         }
@@ -55,13 +56,12 @@ int main() {
 
         bool invalidNumberThrew = false;
         try {
-            IniHelper::getValue<int>(data, SECTION_NAME_IDENTITY, "invalidNumericValue");
+            IniHelper::getValue<int>(data, SECTION_NAME_IDENTITY, "invalidNumericValue", logger);
         } catch (const std::invalid_argument&) {
             invalidNumberThrew = true;
         }
         require(invalidNumberThrew, "Typed lookup should reject trailing non-numeric characters");
 
-        Logger logger;
         idms::Config config(logger);
         bool missingSectionThrew = false;
         try {

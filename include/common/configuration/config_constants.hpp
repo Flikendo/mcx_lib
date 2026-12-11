@@ -53,3 +53,4 @@ constexpr const char* LOG_MINIMUM_CONFIG                = "log_minimum_config";
 constexpr const char* LOG_MINIMUM_MCPTT                 = "log_minimum_mcptt";
 constexpr const char* LOG_MINIMUM_MCDATA                = "log_minimum_mcdata";
 constexpr const char* LOG_MINIMUM_MCVIDEO               = "log_minimum_mcvideo";
+constexpr const char* LOG_MINIMUM_SIP                   = "log_minimum_sip";

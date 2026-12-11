@@ -31,9 +31,11 @@ class IniHelper {
          * @param iniData The nested map containing the INI data.
          * @param section The section name.
          * @param key The key within the section.
+         * @param logger Logger used for lookup diagnostics.
          * @return The value associated with the key, or an empty string if not found.
          */
-        static std::string getStringValue(const DefHelper::ConfigMap& iniData, const std::string& section, const std::string& key);
+        static std::string getStringValue(const DefHelper::ConfigMap& iniData, const std::string& section,
+            const std::string& key, Logger& logger);
 
         /**
          * Gets a value of type T from the INI data.
@@ -41,12 +43,13 @@ class IniHelper {
          * @param iniData The nested map containing the INI data.
          * @param section The section name.
          * @param key The key within the section.
+         * @param logger Logger used for lookup diagnostics.
          * @return The value associated with the key, converted to type T.
          * @throws std::out_of_range If the section or key is not found.
          * @throws std::invalid_argument or std::out_of_range If conversion to T fails.
          */
         template <typename T> static T getValue(const DefHelper::ConfigMap& iniData, const std::string& section, 
-            const std::string& key);
+            const std::string& key, Logger& logger);
 
     private:
         /**
@@ -55,11 +58,6 @@ class IniHelper {
          */
         static std::string trim(const std::string& value);
 
-        /**
-         * Logger instance for logging messages related to INI file processing.
-         * This can be used to log errors, warnings, or informational messages during INI file reading and value retrieval.
-         */
-        inline static Logger logger;
 };
 
 inline std::string IniHelper::trim(const std::string& value) {
@@ -147,7 +145,7 @@ inline DefHelper::ConfigMap IniHelper::fromBuffer(const std::string& config) {
 }
 
 inline std::string IniHelper::getStringValue(const DefHelper::ConfigMap& iniData, const std::string& section,
-        const std::string& key) {
+        const std::string& key, Logger& logger) {
     const auto sectionIt = iniData.find(section);
     if (sectionIt == iniData.end()) {
         logger.log(LogLevel::ERROR, "ini_helper", "INI section not found: " + section);
@@ -168,7 +166,7 @@ inline std::string IniHelper::getStringValue(const DefHelper::ConfigMap& iniData
 }
 
 template <typename T> T IniHelper::getValue(const DefHelper::ConfigMap& iniData, const std::string& section,
-    const std::string& key) {
+const std::string& key, Logger& logger) {
     const auto sectionIt = iniData.find(section);
     if (sectionIt == iniData.end()) {
         throw std::out_of_range("INI section not found: " + section);

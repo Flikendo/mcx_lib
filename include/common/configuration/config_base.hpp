@@ -29,11 +29,11 @@ class ConfigBase {
         virtual void populateFromIniData(const DefHelper::ConfigMap& iniData, const std::string& sectionName) = 0;
 
         /**
-         * Configures the minimum log level for configuration
+         * Configures the minimum log level for the logger based on the provided INI data.
          * @param iniData The nested map containing the INI data.
          */
         void configureMinimumLogLevel(const DefHelper::ConfigMap& iniData);
-       
+
         /**
          * Returns a string representation of the configuration settings.
          * @return A string containing the configuration settings in a human-readable format.
