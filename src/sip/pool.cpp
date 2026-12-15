@@ -1,8 +1,8 @@
 #include "sip/pool.hpp"
 
-static mcx_pool_t g_pool;  // Global instance of mcx_pool_t
+static sip_pool_t g_pool;  // Global instance of sip_pool_t
 
-pj_status_t Pool::create_mcx_pool(mcx_pool_t** pool) {
+pj_status_t Pool::create_sip_pool(sip_pool_t** pool) {
     if (g_pool.pool != NULL) {
         *pool = &g_pool;
 
@@ -43,7 +43,7 @@ pj_status_t Pool::create_mcx_pool(mcx_pool_t** pool) {
     return status;
 }
 
-pj_status_t Pool::destroy_mcx_pool() {
+pj_status_t Pool::destroy_sip_pool() {
     if (g_pool.pool) {
         pj_pool_release(g_pool.pool);
     }

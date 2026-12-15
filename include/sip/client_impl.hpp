@@ -20,7 +20,7 @@ namespace sip {
              * Constructs a new ClientImpl object.
              * Does not initialize PJSIP; call start() explicitly.
              */
-            ClientImpl();
+            ClientImpl(Logger& logger);
 
             /**
              * Destroys the ClientImpl object.
@@ -46,7 +46,7 @@ namespace sip {
              * If the instance does not exist, it will be created.
              * @return Pointer to the singleton ClientImpl instance.
              */
-            static ClientImpl* getInstance();
+            static ClientImpl& getInstance(Logger& logger);
 
             /**
              * Starts the SIP client, establishing connections and preparing for communication.
@@ -63,6 +63,11 @@ namespace sip {
 
 
         private:
+            /**
+             * Logger instance for logging configuration-related messages.
+             */
+            Logger& logger;
+
             /**
              * Pointer to the PJSIP caching pool factory and memory pool.
              */

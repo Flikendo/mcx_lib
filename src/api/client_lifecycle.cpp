@@ -7,7 +7,7 @@ client_endpoint_t* create_client_endpoint(void) {
         client_endpoint_t* client = new client_endpoint_t();
         client->logger = new Logger();
         client->configManager = new ConfigManager(*client->logger);
-        client->sipClient = sip::ClientImpl::getInstance();
+        client->sipClient = &sip::ClientImpl::getInstance(*client->logger);
         
         client->logger->log(LogLevel::DEBUG, "client_lifecycle", "Created client endpoint");
         
@@ -34,7 +34,7 @@ status_code_t destroy_client_endpoint(client_endpoint_t* client) {
 
 status_code_t start_client_endpoint(client_endpoint_t* client) {
     if (client == nullptr) {
-        return STATUS_CODE_ERROR;
+        return STATUS_CODE_ERR_NULL;
     }
 
     client->logger->log(LogLevel::DEBUG, "client_lifecycle", "Starting client endpoint");
@@ -49,7 +49,7 @@ status_code_t start_client_endpoint(client_endpoint_t* client) {
     }
 
     if (status == STATUS_CODE_OK) {
-        client->logger->log(LogLevel::DEBUG, "client_lifecycle", "Configuration file loaded");
+        client->logger->log(LogLevel::INFO, "client_lifecycle", "Configuration file loaded");
         status = client->sipClient->start(client->configManager);
     }
     
@@ -64,7 +64,7 @@ status_code_t start_client_endpoint(client_endpoint_t* client) {
 
 status_code_t stop_client_endpoint(client_endpoint_t* client) {
     if (client == nullptr) {
-        return STATUS_CODE_ERROR;
+        return STATUS_CODE_ERR_NULL;
     }
 
     status_code_t status = client->sipClient->stop();

@@ -15,10 +15,10 @@ namespace sip {
     }
 
     status_code_t ClientImpl::start(ConfigManager* configManager) {
-        pj_status_t status = Pool::create_mcx_pool(&pool);
+        pj_status_t status = Pool::create_sip_pool(&pool);
 
         if (status == PJ_SUCCESS) {
-            logger.log(LogLevel::DEBUG, "client_impl", "MCX pool has been created");
+            logger.log(LogLevel::DEBUG, "client_impl", "SIP pool has been created");
             
             // TODO: Load configuration file
             configManager->getIdmsConfig();
@@ -31,7 +31,7 @@ namespace sip {
         }
 
         if (status == PJ_SUCCESS) {
-            logger.log(LogLevel::DEBUG, "client_impl", "MCX endpoint has been created");
+            logger.log(LogLevel::DEBUG, "client_impl", "SIP endpoint has been created");
             
             return STATUS_CODE_OK;
         } else {
