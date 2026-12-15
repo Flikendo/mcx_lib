@@ -71,7 +71,7 @@ namespace sip {
             /**
              * Pointer to the PJSIP caching pool factory and memory pool.
              */
-            mcx_pool_t* pool = nullptr;
+            sip_pool_t* pool = nullptr;
 
             /**
              * The PJSIP endpoint used for managing SIP sessions and communication.

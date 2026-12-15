@@ -27,7 +27,7 @@ namespace sip {
             
             logger.log(LogLevel::DEBUG, "client_impl", "Configuration has ben loaded");
 
-            status = Endpoint::create_mcx_endpoint(pool, &endpoint);
+            status = Endpoint::create_sip_endpoint(pool, &endpoint);
         }
 
         if (status == PJ_SUCCESS) {
@@ -36,7 +36,7 @@ namespace sip {
             return STATUS_CODE_OK;
         } else {
             logger.log(LogLevel::DEBUG, "client_impl", "Client impl could not have been started");
-            status = Pool::destroy_mcx_pool();
+            status = Pool::destroy_sip_pool();
             pool = nullptr;
             
             return STATUS_CODE_ERROR;

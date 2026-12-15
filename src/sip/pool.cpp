@@ -20,7 +20,7 @@ pj_status_t Pool::create_sip_pool(sip_pool_t** pool) {
     }
 
     if (status == PJ_SUCCESS)
-        g_pool.pool = pj_pool_create(&g_pool.pool_factory.factory, "mcx_global_pool", 4096, 1024, NULL);
+        g_pool.pool = pj_pool_create(&g_pool.pool_factory.factory, "sip_global_pool", 4096, 1024, NULL);
 
     if (g_pool.pool == NULL)
         status = PJ_ENOMEM;
@@ -37,7 +37,7 @@ pj_status_t Pool::create_sip_pool(sip_pool_t** pool) {
 
     if (status == PJ_SUCCESS) {
         *pool = &g_pool;
-        PJ_LOG(3, ("pool", "MCX pool has been cretated"));   
+        PJ_LOG(3, ("pool", "SIP pool has been cretated"));   
     }
 
     return status;
@@ -55,6 +55,6 @@ pj_status_t Pool::destroy_sip_pool() {
         g_pool.pool_factory_initialized = false;
     }
     
-    PJ_LOG(3, ("pool", "MCX pool has been destroyed")); 
+    PJ_LOG(3, ("pool", "SIP pool has been destroyed")); 
     return PJ_SUCCESS;
 }
