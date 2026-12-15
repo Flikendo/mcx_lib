@@ -17,7 +17,7 @@ int main() {
     client_endpoint_t* client = nullptr;
     char command = '\0';
 
-    std::cout << "MCX library client mock\n";
+    std::cout << "--- MCX library client mock ---\n";
 
     while (command != 'q') {
         printUsage();
@@ -32,44 +32,43 @@ int main() {
         switch (command) {
             case 's':
                 if (client != nullptr) {
-                    std::cout << "Client already initialized\n";
+                    std::cout << "---> Client already initialized\n";
                     break;
                 }
 
                 client = create_client_endpoint();
                 if (client == nullptr) {
-                    std::cerr << "Client initialization failed\n";
+                    std::cerr << "---> Client initialization failed\n";
                     break;
                 }
 
                 if (loadIniFile(client, INI_FILE_PATH, true) != STATUS_CODE_OK) {
-                    std::cerr << "Client configuration failed\n";
                     destroy_client_endpoint(client);
                     client = nullptr;
                     break;
                 }
 
                 if (start_client_endpoint(client) != STATUS_CODE_OK) {
-                    std::cerr << "Client start failed\n";
+                    std::cerr << "---> Client start failed\n";
                     destroy_client_endpoint(client);
                     client = nullptr;
                     break;
                 }
 
-                std::cout << "PJSIP endpoint initialized (no transport yet)\n";
+                std::cout << "---> PJSIP endpoint initialized (no transport yet)\n";
                 break;
             case 'q':
                 if (client != nullptr) {
                     if (stop_client_endpoint(client) != STATUS_CODE_OK) {
-                        std::cerr << "Client stop failed\n";
+                        std::cerr << "---> Client stop failed\n";
                     }
                     destroy_client_endpoint(client);
                     client = nullptr;
                 }
-                std::cout << "Application stopped\n";
+                std::cout << "---> Application stopped\n";
                 break;
             default:
-                std::cout << "Unknown command\n";
+                std::cout << "---> Unknown command\n";
                 break;
         }
     }

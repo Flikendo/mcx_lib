@@ -3,39 +3,44 @@
 #include "sip/endpoint.hpp"
 
 namespace sip {
-    ClientImpl::ClientImpl() = default;
+    ClientImpl::ClientImpl(Logger& logger) : logger(logger) {};
 
     ClientImpl::~ClientImpl() {
         stop();
     }
 
-    ClientImpl* ClientImpl::getInstance() {
-        static ClientImpl instance;
-        return &instance;
+    ClientImpl& ClientImpl::getInstance(Logger& logger) {
+        static ClientImpl instance(logger);
+        return instance;
     }
 
     status_code_t ClientImpl::start(ConfigManager* configManager) {
         pj_status_t status = Pool::create_mcx_pool(&pool);
 
         if (status == PJ_SUCCESS) {
+            logger.log(LogLevel::DEBUG, "client_impl", "MCX pool has been created");
+            
             // TODO: Load configuration file
             configManager->getIdmsConfig();
             configManager->getSipConfig();
             configManager->getMcxConfig();
             
+            logger.log(LogLevel::DEBUG, "client_impl", "Configuration has ben loaded");
+
+            status = Endpoint::create_mcx_endpoint(pool, &endpoint);
         }
-            
-        status = Endpoint::create_mcx_endpoint(pool, endpoint);
 
         if (status == PJ_SUCCESS) {
-            PJ_LOG(3, ("client_impl", "Client impl could not have been started")); 
+            logger.log(LogLevel::DEBUG, "client_impl", "MCX endpoint has been created");
+            
+            return STATUS_CODE_OK;
+        } else {
+            logger.log(LogLevel::DEBUG, "client_impl", "Client impl could not have been started");
+            status = Pool::destroy_mcx_pool();
+            pool = nullptr;
+            
+            return STATUS_CODE_ERROR;
         }
-
-        status = Pool::destroy_mcx_pool();
-        pool = nullptr;
-
-        PJ_LOG(1, ("client_impl", "Client impl could not have been started")); 
-        return STATUS_CODE_ERROR;
     }
 
     status_code_t ClientImpl::stop() {

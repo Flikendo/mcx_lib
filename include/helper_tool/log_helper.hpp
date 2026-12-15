@@ -7,7 +7,8 @@
 #include <string>
 
 // Enum to represent log levels
-enum LogLevel { 
+enum LogLevel {
+    TRACE,
     DEBUG,
     INFO,
     WARNING,
@@ -85,7 +86,7 @@ class Logger {
          * The index corresponds to the LogCategory enum values.
          */
         std::array<LogLevel, static_cast<std::size_t>(LogCategory::Count)> minimumLevels{
-            INFO, INFO, INFO, INFO, INFO
+            TRACE, TRACE, TRACE, TRACE, TRACE
         };
 
         /**

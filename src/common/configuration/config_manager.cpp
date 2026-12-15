@@ -5,6 +5,8 @@
 #include <stdexcept>
 #include <string>
 
+ConfigManager::ConfigManager(Logger& logger) : logger(logger), idmsConfig(logger), sipConfig(logger), mcxConfig(logger) {}
+
 const idms::Config& ConfigManager::getIdmsConfig() const {
     return idmsConfig;
 }

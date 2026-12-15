@@ -19,7 +19,7 @@ class ConfigManager {
         /**
          * Constructor
          */
-        ConfigManager(Logger& logger) : logger(logger), idmsConfig(logger), sipConfig(logger), mcxConfig(logger) {}
+        ConfigManager(Logger& logger);
 
         /**
          * Destructor
