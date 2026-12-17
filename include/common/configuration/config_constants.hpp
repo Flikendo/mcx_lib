@@ -3,17 +3,17 @@
 /**
  * TESTING
  */
-constexpr const char* INI_FILE_PATH = "config.ini";
+constexpr const char* INI_FILE_PATH                     = "config.ini";
 
 /**
  * INI Section Names
  */ 
-constexpr const char* SECTION_NAME_LOG = "LOG";
-constexpr const char* SECTION_NAME_IDENTITY = "IDENTITY";
-constexpr const char* SECTION_NAME_NETWORK = "NETWORK";
-constexpr const char* SECTION_NAME_SECURITY = "SECURITY";
-constexpr const char* SECTION_NAME_AUDIO = "AUDIO";
-constexpr const char* SECTION_NAME_MANAGEMENT = "MANAGEMENT";
+constexpr const char* SECTION_NAME_LOG                  = "LOG";
+constexpr const char* SECTION_NAME_IDENTITY             = "IDENTITY";
+constexpr const char* SECTION_NAME_NETWORK              = "NETWORK";
+constexpr const char* SECTION_NAME_SECURITY             = "SECURITY";
+constexpr const char* SECTION_NAME_AUDIO                = "AUDIO";
+constexpr const char* SECTION_NAME_MANAGEMENT           = "MANAGEMENT";
 
 /**
  * IDMS Key Names
