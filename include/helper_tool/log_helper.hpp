@@ -1,20 +1,13 @@
 #pragma once
 
+#include "helper_tool/log_wrapper.h"
+
 #include <array>
 #include <cstddef>
 #include <fstream>
 #include <mutex>
 #include <string>
-
-// Enum to represent log levels
-enum LogLevel {
-    TRACE,
-    DEBUG,
-    INFO,
-    WARNING,
-    ERROR,
-    CRITICAL
-};
+#include <pjlib.h>
 
 enum class LogCategory {
     Configuration,
@@ -48,10 +41,10 @@ class Logger {
 
         /**
          * Parses a string representation of a log level and returns the corresponding LogLevel enum value.
-         * @param name The string representation of the log level (e.g., "DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL").
+         * @param logLevel The string representation of the log level (e.g., "DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL").
          * @return The corresponding LogLevel enum value.
          */
-        static LogLevel parseLogLevel(const std::string& name);
+        static LogLevel parseLogLevel(const std::string& logLevel);
 
         /**
          * Logs a message with the specified log level.

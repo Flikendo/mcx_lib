@@ -19,14 +19,14 @@ void Logger::setMinimumLevel(LogCategory category, LogLevel level) {
     minimumLevels.at(static_cast<std::size_t>(category)) = level;
 }
 
-LogLevel Logger::parseLogLevel(const std::string& name) {
-    if (name == "DEBUG") return DEBUG;
-    if (name == "INFO") return INFO;
-    if (name == "WARNING") return WARNING;
-    if (name == "ERROR") return ERROR;
-    if (name == "CRITICAL") return CRITICAL;
+LogLevel Logger::parseLogLevel(const std::string& logLevel) {
+    if (logLevel == "DEBUG") return DEBUG;
+    if (logLevel == "INFO") return INFO;
+    if (logLevel == "WARNING") return WARNING;
+    if (logLevel == "ERROR") return ERROR;
+    if (logLevel == "CRITICAL") return CRITICAL;
 
-    throw std::invalid_argument("Invalid log level '" + name + "'. Expected DEBUG, INFO, WARNING, ERROR, or CRITICAL.");
+    throw std::invalid_argument("Invalid log level '" + logLevel + "'. Expected DEBUG, INFO, WARNING, ERROR, or CRITICAL.");
 }
 
 void Logger::log(LogLevel level, const std::string& clazz, const std::string& message) {

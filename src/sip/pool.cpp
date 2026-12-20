@@ -14,6 +14,9 @@ pj_status_t Pool::create_sip_pool(sip_pool_t** pool) {
     if (status == PJ_SUCCESS)
         status = pjlib_util_init();
 
+    if (status == PJ_SUCCESS)
+        configure_pj_logging();
+
     if (status == PJ_SUCCESS) {
         pj_caching_pool_init(&g_pool.pool_factory, &pj_pool_factory_default_policy, 0);
         g_pool.pool_factory_initialized = true;
@@ -37,7 +40,7 @@ pj_status_t Pool::create_sip_pool(sip_pool_t** pool) {
 
     if (status == PJ_SUCCESS) {
         *pool = &g_pool;
-        PJ_LOG(3, ("pool", "SIP pool has been cretated"));   
+        PJ_LOG(3, ("pool", "SIP pool has been created"));   
     }
 
     return status;
