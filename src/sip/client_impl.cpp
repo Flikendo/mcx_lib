@@ -27,6 +27,9 @@ namespace sip {
             
             logger.log(LogLevel::DEBUG, "client_impl", "Configuration has ben loaded");
 
+            configure_pj_logging();
+            set_pj_minimum_level(logger.getMinimumLevel(LogCategory::Sip));
+
             status = Endpoint::create_sip_endpoint(pool, &endpoint);
         }
 
