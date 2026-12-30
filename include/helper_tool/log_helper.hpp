@@ -1,6 +1,6 @@
 #pragma once
 
-#include "helper_tool/log_wrapper.h"
+#include "helper_tool/log_pj_wrapper.h"
 
 #include <array>
 #include <cstddef>
@@ -38,6 +38,13 @@ class Logger {
          * @param level The minimum log level to display.
          */
         void setMinimumLevel(LogCategory category, LogLevel level);
+
+        /**
+         * Gets the minimum log level for a logging category.
+         * @param category The category to query.
+         * @return The minimum log level for the specified category.
+         */
+        LogLevel getMinimumLevel(LogCategory category);
 
         /**
          * Parses a string representation of a log level and returns the corresponding LogLevel enum value.

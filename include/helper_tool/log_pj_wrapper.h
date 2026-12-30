@@ -1,12 +1,12 @@
-#ifndef __LOG_WRAPPER_H__
-#define __LOG_WRAPPER_H__
+#ifndef __LOG_PJ_WRAPPER_H__
+#define __LOG_PJ_WRAPPER_H__
 
 #include <pj/log.h>
 
 /**
- * @file log_wrapper.h
+ * @file log_pj_wrapper.h
  * @brief Logging Utility.
- * This is a wrapper for PJSIB log. The PJSIP logging facility is a configurable, flexible, and convenient
+ * This is a wrapper for PJSIP log. The PJSIP logging facility is a configurable, flexible, and convenient
  * way to write logging or trace information.
  *
  * To write to the log, one uses construct like below:
@@ -110,7 +110,7 @@ typedef enum LogLevel {
     ERROR,
     CRITICAL
 } LogLevel;
-                              
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -122,8 +122,27 @@ extern "C" {
    */
   void configure_pj_logging();
 
+  /**
+   * Sets the minimum log level for PJSIP logging.
+   * This function allows you to specify the minimum log level for PJSIP logging.
+   * Log messages with a level lower than the specified minimum will be ignored.
+   * @param minimum The minimum log level to set for PJSIP logging.
+   *                Valid values are TRACE, DEBUG, INFO, WARNING, ERROR, and CRITICAL.
+   *                Log messages with a level lower than the specified minimum will not be logged.
+   *                For example, if you set the minimum log level to WARNING, only WARNING, ERROR, and CRITICAL messages will be logged, while TRACE, DEBUG, and INFO messages will be ignored.
+   *                The default minimum log level is DEBUG.
+   *                Note: The mapping of log levels to PJSIP integer log levels is as follows:
+   *                - TRACE: 5
+   *                - DEBUG: 4
+   *                - INFO: 3
+   *                - WARNING: 2
+   *                - ERROR: 1
+   *                - CRITICAL: 0
+   */
+  void set_pj_minimum_level(LogLevel minimum);
+
 #ifdef __cplusplus
 }
 #endif
 
-#endif  /* __LOG_WRAPPER_H__ */
+#endif  /* __LOG_PJ_WRAPPER_H__ */

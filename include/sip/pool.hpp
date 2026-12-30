@@ -1,7 +1,5 @@
 #pragma once
 
-#include "helper_tool/log_wrapper.h"
-
 #include <pjsip.h>
 #include <pjlib.h>
 

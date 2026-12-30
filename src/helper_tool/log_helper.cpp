@@ -1,4 +1,5 @@
 #include "helper_tool/log_helper.hpp"
+#include "helper_tool/log_pj_wrapper.h"
 
 #include <chrono>
 #include <ctime>
@@ -6,6 +7,10 @@
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
+
+std::array<LogLevel, static_cast<std::size_t>(LogCategory::Count)> minimumLevels{
+    TRACE, TRACE, TRACE, TRACE, TRACE
+};
 
 Logger::Logger(const std::string& filename) {
     logFile.open(filename, std::ios::app);
@@ -17,6 +22,11 @@ Logger::Logger(const std::string& filename) {
 void Logger::setMinimumLevel(LogCategory category, LogLevel level) {
     std::lock_guard<std::mutex> lock(mutex);
     minimumLevels.at(static_cast<std::size_t>(category)) = level;
+}
+
+LogLevel Logger::getMinimumLevel(LogCategory category) {
+    std::lock_guard<std::mutex> lock(mutex);
+    return minimumLevels.at(static_cast<std::size_t>(category));
 }
 
 LogLevel Logger::parseLogLevel(const std::string& logLevel) {

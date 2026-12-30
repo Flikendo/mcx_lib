@@ -1,4 +1,4 @@
-#include "helper_tool/log_wrapper.h"
+#include "helper_tool/log_pj_wrapper.h"
 
 #include <time.h>
 #include <pjlib.h>
@@ -39,28 +39,29 @@ static int pjsip_int_to_log_level_int(int level) {
 }
 
 /**
- * Parses LogLevel to its const char*
- * @param logLevel enum that is going to be parsed
- * @return const char* representing log level enum
+ * Parses LogLevel to PJSIP integer log level (TRACE, DEBUG, INFO, WARNING, ERROR, CRITICAL):
+ * This is PJSIP levels
+ * - 0: fatal error
+ * - 1: error
+ * - 2: warning
+ * - 3: info
+ * - 4: debug
+ * - 5: trace
+ * - 6: more detailed trace
  */
-static const char* log_level_to_char(LogLevel logLevel) {
-  switch(logLevel) {
-    case TRACE:
-      return "TRACE";
-    case DEBUG:
-      return "DEBUG";
-    case INFO:
-      return "INFO";
-    case WARNING:
-      return "WARNING";
-    case ERROR:
-      return "ERROR";
-    case CRITICAL:
-      return "CRITICAL";
-    default:
-      return "DEBUG";
-  }
+static int to_pj_max_level(LogLevel minimum)
+{
+    switch (minimum) {
+    case CRITICAL: return 0;
+    case ERROR:    return 1;
+    case WARNING:  return 2;
+    case INFO:     return 3;
+    case DEBUG:    return 4;
+    case TRACE:    return 6;
+    default:       return 4;
+    }
 }
+
 
 /**
  * Writes log messages to the console
@@ -98,3 +99,7 @@ void configure_pj_logging() {
   pj_log_set_decor(PJ_LOG_HAS_SENDER | PJ_LOG_HAS_NEWLINE);
   pj_log_set_log_func(&log_writer);
 }
+
+void set_pj_minimum_level(LogLevel minimum) {
+    pj_log_set_level(to_pj_max_level(minimum));
+} 
